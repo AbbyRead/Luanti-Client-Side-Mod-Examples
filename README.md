@@ -2,6 +2,8 @@
 
 A collection of lightweight client-side mods (CSMs) that add navigation tools, HUD information, alerts, tracking features, and chat utilities.
 
+See [CSM_SETUP.md](CSM_SETUP.md) for some actual help on getting these to work for you. Client-side modding is rough when it comes to support right now.
+
 ## Navigation and Position Tools
 
 - **`waypoint_trail`** – Automatically saves periodic waypoints as you travel, keeping the latest 20 locations. Use `.trail list` to view them or `.trail clear` to remove them.
@@ -45,7 +47,7 @@ A collection of lightweight client-side mods (CSMs) that add navigation tools, H
 
 ## General Notes
 
-- All listed mods operate client-side and provide local HUD features, tracking, or chat commands.
+- Most listed mods operate client-side and provide local HUD features, tracking, or chat commands.
 - Waypoints, bookmarks, and statistics are saved locally when supported by the individual mod.
 - Mods that check server restrictions disable themselves when client-side mods are prohibited.
-- None of these mods are intended to modify server-side gameplay or world state.
+- None of these mods are designed to modify server-side gameplay or world state.
