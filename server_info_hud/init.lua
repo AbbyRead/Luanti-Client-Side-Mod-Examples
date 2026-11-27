@@ -54,9 +54,9 @@ local function update_hud()
 	else
 		hud_id = player:hud_add({
 			hud_elem_type = "text",
-			position = {x = 0, y = 0},
-			offset = {x = 8, y = 8},
-			alignment = {x = -1, y = -1},
+			position = {x = 0.5, y = 0.1},
+			offset = {x = -80, y = 0},
+			alignment = {x = 0.5, y = -1},
 			scale = {x = 100, y = 100},
 			number = 0xFFFFFF,
 			text = text,
