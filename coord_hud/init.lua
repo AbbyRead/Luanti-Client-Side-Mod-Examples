@@ -30,11 +30,11 @@ core.register_globalstep(function(dtime)
     else
         hud_id = player:hud_add({
             type = "text",
-            position = {x = 0.8, y = 0},
-            offset = {x = 0, y = 8},
-            alignment = {x = 0.8, y = 1},
+            position = { x = 0.8, y = 0 },
+            offset = { x = 0, y = 8 },
+            alignment = { x = 0.8, y = 1 },
             text = text,
-            number = 0xFFFFFF
+            number = 0xFFFFFF,
         })
     end
 end)

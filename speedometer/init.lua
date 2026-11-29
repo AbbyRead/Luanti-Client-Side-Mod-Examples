@@ -1,6 +1,6 @@
-local HUD_POSITION = {x = 0.1, y = 0.85}
-local HUD_OFFSET = {x = 0, y = 0}
-local HUD_ALIGNMENT = {x = 1, y = -1}
+local HUD_POSITION = { x = 0.1, y = 0.85 }
+local HUD_OFFSET = { x = 0, y = 0 }
+local HUD_ALIGNMENT = { x = 1, y = -1 }
 local HUD_COLOR = 0xFFFFFF
 local UPDATE_INTERVAL = 0.2
 
@@ -14,9 +14,7 @@ local function format_speed(vel)
 end
 
 local function ensure_hud(player)
-    if hud_id ~= nil then
-        return true
-    end
+    if hud_id ~= nil then return true end
     -- HUD definition schema is referenced in lua_api.md
     hud_id = player:hud_add({
         type = "text",
@@ -31,9 +29,7 @@ end
 
 core.register_globalstep(function(dtime)
     elapsed = elapsed + dtime
-    if elapsed < UPDATE_INTERVAL then
-        return
-    end
+    if elapsed < UPDATE_INTERVAL then return end
     elapsed = elapsed % UPDATE_INTERVAL
 
     local player = core.localplayer
@@ -42,14 +38,10 @@ core.register_globalstep(function(dtime)
         return
     end
 
-    if not ensure_hud(player) then
-        return
-    end
+    if not ensure_hud(player) then return end
 
     local vel = player:get_velocity()
-    if vel == nil then
-        return
-    end
+    if vel == nil then return end
 
     player:hud_change(hud_id, "text", format_speed(vel))
 end)

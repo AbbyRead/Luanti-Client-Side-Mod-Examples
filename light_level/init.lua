@@ -13,23 +13,17 @@ local function get_head_node_pos(player)
 end
 
 local function format_light_text(light)
-    if light == nil then
-        return "Light: Unknown"
-    end
+    if light == nil then return "Light: Unknown" end
     return "Light: " .. tostring(light) .. "/15"
 end
 
 core.register_globalstep(function(dtime)
     elapsed = elapsed + dtime
-    if elapsed < UPDATE_INTERVAL then
-        return
-    end
+    if elapsed < UPDATE_INTERVAL then return end
     elapsed = elapsed % UPDATE_INTERVAL
 
     local player = core.localplayer
-    if not player then
-        return
-    end
+    if not player then return end
 
     local pos = get_head_node_pos(player)
     local light = core.get_node_light(pos, nil)
@@ -38,9 +32,9 @@ core.register_globalstep(function(dtime)
     if hud_id == nil then
         hud_id = player:hud_add({
             type = "text",
-            position = {x = 0.5, y = 0.15},
+            position = { x = 0.5, y = 0.15 },
             text = text,
-            number = 0xFFFFFF
+            number = 0xFFFFFF,
         })
     else
         player:hud_change(hud_id, "text", text)

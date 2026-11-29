@@ -5,7 +5,7 @@ local KEYWORDS = {
     "fell",
     "rune",
     "rare",
-    "found"
+    "found",
 }
 
 local NOTIFICATION_DURATION = 5.0
@@ -16,23 +16,19 @@ local remaining_time = 0
 local function has_keyword(message)
     local lower_msg = string.lower(message)
     for _, keyword in ipairs(KEYWORDS) do
-        if string.find(lower_msg, string.lower(keyword), 1, true) then
-            return true
-        end
+        if string.find(lower_msg, string.lower(keyword), 1, true) then return true end
     end
     return false
 end
 
 local function set_hud_text(text)
-    if not core.localplayer then
-        return
-    end
+    if not core.localplayer then return end
     if not hud_id then
         hud_id = core.localplayer:hud_add({
             type = "text",
-            position = {x = 0.5, y = 0.15},
+            position = { x = 0.5, y = 0.15 },
             text = text,
-            number = 0xFFFFFF
+            number = 0xFFFFFF,
         })
     else
         core.localplayer:hud_change(hud_id, "text", text)

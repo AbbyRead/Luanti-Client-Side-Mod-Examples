@@ -1,7 +1,5 @@
 local restrictions = core.get_csm_restrictions()
-if restrictions and restrictions.load_client_mods then
-    return
-end
+if restrictions and restrictions.load_client_mods then return end
 
 local elapsed = 0
 local accum = 0
@@ -20,9 +18,9 @@ local function update_hud(player, formatted)
     if not hud_id then
         hud_id = player:hud_add({
             hud_elem_type = "text",
-            position = {x = 1, y = 0},
-            offset = {x = -15, y = 25},
-            alignment = {x = -1, y = 1},
+            position = { x = 1, y = 0 },
+            offset = { x = -15, y = 25 },
+            alignment = { x = -1, y = 1 },
             text = "Session: " .. formatted,
             number = 0xFFFFFF,
         })
@@ -36,9 +34,7 @@ core.register_globalstep(function(dtime)
     accum = accum + dtime
 
     local player = core.localplayer
-    if not player then
-        return
-    end
+    if not player then return end
 
     -- Throttle HUD updates to roughly once per second.
     if accum >= 1 then
