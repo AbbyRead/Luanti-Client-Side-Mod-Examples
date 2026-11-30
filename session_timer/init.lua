@@ -24,7 +24,7 @@ local function update_hud(player, formatted)
             text = "Session: " .. formatted,
             number = 0xFFFFFF,
         })
-    elseif sec ~= last_displayed_sec then
+    else
         player:hud_change(hud_id, "text", "Session: " .. formatted)
     end
 end

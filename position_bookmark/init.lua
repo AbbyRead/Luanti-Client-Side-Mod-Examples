@@ -1,8 +1,10 @@
 local storage = core.get_mod_storage()
 local KEY_POS = "saved_pos"
 
+local DEBUG = false
+
 local function debug_log(msg)
-    core.log("action", "[pos_bookmark debug] " .. msg)
+    if DEBUG then core.log("action", "[pos_bookmark debug] " .. msg) end
 end
 
 local function load_pos()
