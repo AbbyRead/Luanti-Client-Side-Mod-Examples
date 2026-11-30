@@ -45,7 +45,7 @@ local function update_hud()
         player:hud_change(hud_id, "text", text)
     else
         hud_id = player:hud_add({
-            hud_elem_type = "text",
+            type = "text",
             position = { x = 0.5, y = 0.1 },
             offset = { x = -80, y = 0 },
             alignment = { x = 0.5, y = -1 },

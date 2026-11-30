@@ -5,7 +5,7 @@ local function set_warning(player, text)
     if text then
         if not hud_id then
             hud_id = player:hud_add({
-                hud_elem_type = "text",
+                type = "text",
                 position = { x = 0.5, y = 0.35 },
                 text = text,
                 number = 0xFF3333,

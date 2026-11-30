@@ -15,7 +15,7 @@ end
 local function ensure_hud(player, initial_text)
     if hud_id then return end
     hud_id = player:hud_add({
-        hud_elem_type = "text",
+        type = "text",
         position = { x = 0.10, y = 0.75 },
         offset = { x = 0, y = 0 },
         text = initial_text,

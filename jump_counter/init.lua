@@ -13,7 +13,7 @@ local function update_hud(player)
     if not player then return end
     if not hud_id then
         hud_id = player:hud_add({
-            hud_elem_type = "text",
+            type = "text",
             position = { x = 0.85, y = 0.85 },
             text = format_hud_text(),
             number = 0xFFFFFF,
